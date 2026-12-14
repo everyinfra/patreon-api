@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Patreon data with Python or curl. You can browse creators by category and read a creator's profile, membership tiers, and public posts. You need one EveryInfra API key. You do not need a Patreon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Patreon API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+This repo reads public Patreon data with Python or curl. You can browse creators by category and read a creator's profile, membership tiers, and public posts. You need one EveryInfra API key. You do not need a Patreon account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $1.39 per 1,000 calls (about $0.0014 per call). Failed calls and empty results are not charged. The EveryInfra Patreon API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -21,7 +21,7 @@ python main.py posts "<creator vanity>" --out posts.csv
 - For `explore`, the categories are listed in the API docs; top-1000 is the overall ranking.
 - For `profile` and `posts`, pass the creator's vanity name (the `vanity` of an `explore` row) or a link with /c/<name>. Only public profile data and public posts are returned, nothing behind the paywall.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -59,7 +59,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_mcp>
 
 ### Price
 
@@ -72,8 +72,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 - Billing is per call, about $0.0014 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - `explore` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
 - `user_posts` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
-- Prices for the 1 other Patreon capability are on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_pricing>
+- Prices for the 1 other Patreon capability are on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -94,7 +94,7 @@ These are the fields that the 3 capabilities returned in our test. Each meaning 
 | `published_at` | Publish time. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/patreon-api/explore?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+All parameters and fields: <https://everyinfra.com/en/patreon-api/explore?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_fields_explore>
 
 #### `profile` (profile or object details)
 
@@ -122,7 +122,7 @@ All parameters and fields: <https://everyinfra.com/en/patreon-api/explore?utm_so
 | `tier_count` | Total number of membership tiers (profile); present only when tiers is present. |
 | `socials` | The creator's listed social accounts: an object whose keys are platform names (such as twitter or youtube) and whose values are the handle or profile link on that platform, as given; absent when none are listed. |
 
-All parameters and fields: <https://everyinfra.com/en/patreon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+All parameters and fields: <https://everyinfra.com/en/patreon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -138,7 +138,7 @@ All parameters and fields: <https://everyinfra.com/en/patreon-api/profile?utm_so
 | `posted_at` | Publish time in ISO 8601, UTC (for example 2026-08-07T12:34:56+00:00). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/patreon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+All parameters and fields: <https://everyinfra.com/en/patreon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_fields_user_posts>
 
 ### FAQ
 
@@ -148,11 +148,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_faq>
 
 **Can I connect the Patreon API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_faq>.
 
 **What legal points apply when I use Patreon data?**
 
@@ -167,7 +167,7 @@ The EveryInfra Patreon API has 4 capabilities:
 - profile or object details
 - user content
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=en_faq>
 
 ### Tested
 
@@ -181,7 +181,7 @@ Before release, we ran the 3 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Patreon 公开数据：按分类浏览创作者，读创作者资料、会员档位和公开帖子。只需一把 EveryInfra API Key，不用 Patreon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Patreon 共 4 个能力：<https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+本仓库用 Python 或 curl 读 Patreon 公开数据：按分类浏览创作者，读创作者资料、会员档位和公开帖子。只需一把 EveryInfra API Key，不用 Patreon 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $1.39（每次约 $0.0014），失败和空结果不收费。Patreon 共 4 个能力：<https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -198,7 +198,7 @@ python main.py posts "<创作者短名>" --out posts.csv
 - `explore` 的分类见接口文档的允许值，top-1000 是综合榜。
 - `profile` 和 `posts` 传创作者短名（`explore` 结果里的 `vanity`），也可以传含 /c/短名 的链接；只读公开资料和公开帖子，不含付费墙内正文。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -236,7 +236,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -249,8 +249,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 - 按调用次数计费，每次约 $0.0014；失败、空结果、参数错误和鉴权失败都不收费。
 - `explore` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
 - `user_posts` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
-- Patreon 其他 1 个能力的单价见平台页 <https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_pricing>
+- Patreon 其他 1 个能力的单价见平台页 <https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -271,7 +271,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `published_at` | 发布时间。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/patreon-api/explore?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+完整参数和字段：<https://everyinfra.com/patreon-api/explore?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_fields_explore>
 
 #### `profile`（主页或对象详情）
 
@@ -299,7 +299,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `tier_count` | 会员档位总数（profile）；只在有 tiers 时出现。 |
 | `socials` | 创作者公开的社交账号：对象，键是平台名（如 twitter、youtube），值是该平台的用户名或主页链接，按原样；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/patreon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+完整参数和字段：<https://everyinfra.com/patreon-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -315,7 +315,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `posted_at` | 发布时间，ISO 8601 格式、UTC 时区（如 2026-08-07T12:34:56+00:00）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/patreon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+完整参数和字段：<https://everyinfra.com/patreon-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_fields_user_posts>
 
 ### 常见问题
 
@@ -325,11 +325,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_faq>
 
 **能把 Patreon 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_faq>。
 
 **用 Patreon 数据要注意哪些合规问题？**
 
@@ -337,7 +337,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Patreon 的哪些数据？**
 
-Patreon 有 4 个能力：关键词搜索、创作者发现、主页或对象详情、用户内容。每个能力的参数和返回字段见平台页 <https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api>
+Patreon 有 4 个能力：关键词搜索、创作者发现、主页或对象详情、用户内容。每个能力的参数和返回字段见平台页 <https://everyinfra.com/patreon-api?utm_source=github&utm_medium=example_repo&utm_campaign=patreon-api&utm_content=zh_faq>
 
 ### 实测记录
 
